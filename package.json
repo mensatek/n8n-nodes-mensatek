@@ -1,0 +1,58 @@
+{
+	"name": "n8n-nodes-mensatek",
+	"version": "0.1.0",
+	"description": "Send SMS, certified SMS, WhatsApp, email and certified email with Mensatek, and react to delivery statuses and replies.",
+	"license": "MIT",
+	"homepage": "https://github.com/mensatek/n8n-nodes-mensatek#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"mensatek",
+		"sms",
+		"whatsapp",
+		"email",
+		"certified-sms",
+		"certified-email"
+	],
+	"author": {
+		"name": "Mensatek",
+		"email": "soporte@mensatek.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mensatek/n8n-nodes-mensatek.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --test test/*.test.js"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MensatekApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Mensatek/Mensatek.node.js",
+			"dist/nodes/Mensatek/MensatekTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.55.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
