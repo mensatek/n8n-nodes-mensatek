@@ -410,6 +410,7 @@ export class Mensatek implements INodeType {
 				name: 'content',
 				type: 'options',
 				noDataExpression: true,
+				required: true,
 				default: 'html',
 				options: [
 					{ name: 'HTML', value: 'html' },
@@ -545,6 +546,7 @@ export class Mensatek implements INodeType {
 				name: 'findBy',
 				type: 'options',
 				noDataExpression: true,
+				required: true,
 				default: 'id',
 				options: [
 					{ name: 'Execution ID', value: 'id' },
@@ -578,6 +580,7 @@ export class Mensatek implements INodeType {
 				displayName: 'Channel',
 				name: 'channel',
 				type: 'options',
+				required: true,
 				default: 'SMS',
 				options: [
 					{ name: 'Email', value: 'EMAIL' },
@@ -591,6 +594,7 @@ export class Mensatek implements INodeType {
 				name: 'findBy',
 				type: 'options',
 				noDataExpression: true,
+				required: true,
 				default: 'id',
 				options: [
 					{ name: 'Send ID', value: 'id' },
@@ -623,6 +627,7 @@ export class Mensatek implements INodeType {
 				displayName: 'Channel',
 				name: 'channel',
 				type: 'options',
+				required: true,
 				default: 'TODOS',
 				options: [
 					{ name: 'All', value: 'TODOS' },

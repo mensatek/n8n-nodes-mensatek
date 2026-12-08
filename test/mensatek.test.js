@@ -262,7 +262,7 @@ describe('against the facade', { skip }, () => {
 		const [whats] = await execute({ resource: 'whatsapp', operation: 'getManyTemplates' });
 		assert.deepEqual(whats.map((x) => x.json.name), ['bienvenida', 'pendiente']);
 		const [mails] = await execute({ resource: 'email', operation: 'getManyTemplates' });
-		assert.equal(mails[0].json.created_at, '2026-10-01T09:00:00+02:00');
+		assert.deepEqual(mails.map((x) => [x.json.id, x.json.created_at]).slice(0, 1), [['22', '2026-10-03T09:00:00+02:00']]);
 	});
 
 	test('template pickers only offer what can be used', async () => {
@@ -271,7 +271,11 @@ describe('against the facade', { skip }, () => {
 		assert.deepEqual(whats.results, [{ name: 'bienvenida (es)', value: 'bienvenida' }]);
 		assert.deepEqual((await methods.searchWhatsAppTemplates.call(context({}), 'NOPE')).results, []);
 		const mails = await methods.searchEmailTemplates.call(context({}));
-		assert.deepEqual(mails.results, [{ name: 'Factura', value: '20' }]);
+		// 21 («Rota») is in the list but cannot be used, so the picker leaves it out
+		assert.deepEqual(mails.results, [
+			{ name: 'Aviso', value: '22' },
+			{ name: 'Factura', value: '20' },
+		]);
 	});
 
 	test('send result by id: common format, without the mark', async () => {
@@ -500,12 +504,12 @@ describe('against the facade', { skip }, () => {
 			});
 		}
 		test('only the chosen statuses start it', async () => {
-			assert.ok((await incoming(event, { event: 'message.status', statuses: ['delivered', 'failed'] }).run()).workflowData);
-			assert.deepEqual(await incoming(event, { event: 'message.status', statuses: ['failed'] }).run(), {});
+			assert.ok((await incoming(event, { event: 'message.status', options: { statuses: ['delivered', 'failed'] } }).run()).workflowData);
+			assert.deepEqual(await incoming(event, { event: 'message.status', options: { statuses: ['failed'] } }).run(), {});
 		});
 		test('the filter does not touch what is received', async () => {
 			const received = { id: 'evt_2', event: 'message.received', text: 'Hola' };
-			assert.ok((await incoming(received, { event: 'message.received', statuses: ['failed'] }).run()).workflowData);
+			assert.ok((await incoming(received, { event: 'message.received', options: { statuses: ['failed'] } }).run()).workflowData);
 		});
 	});
 });

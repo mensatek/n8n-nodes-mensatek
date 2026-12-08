@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-mensatek",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Send SMS, certified SMS, WhatsApp, email and certified email with Mensatek, and react to delivery statuses and replies.",
 	"license": "MIT",
 	"homepage": "https://github.com/mensatek/n8n-nodes-mensatek#readme",

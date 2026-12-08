@@ -83,27 +83,36 @@ export class MensatekTrigger implements INodeType {
 				],
 			},
 			{
-				displayName: 'Only These Statuses',
-				name: 'statuses',
-				type: 'multiOptions',
-				default: [],
-				description: 'Leave empty to receive every status',
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
 				displayOptions: {
 					show: {
 						event: ['message.status'],
 					},
 				},
 				options: [
-					{ name: 'Accepted', value: 'accepted' },
-					{ name: 'Canceled', value: 'canceled' },
-					{ name: 'Delivered', value: 'delivered' },
-					{ name: 'Expired', value: 'expired' },
-					{ name: 'Failed', value: 'failed' },
-					{ name: 'Opened', value: 'opened' },
-					{ name: 'Rejected', value: 'rejected' },
-					{ name: 'Replied', value: 'replied' },
-					{ name: 'Scheduled', value: 'scheduled' },
-					{ name: 'Sent', value: 'sent' },
+					{
+						displayName: 'Only These Statuses',
+						name: 'statuses',
+						type: 'multiOptions',
+						default: [],
+						description: 'Leave empty to receive every status',
+						options: [
+							{ name: 'Accepted', value: 'accepted' },
+							{ name: 'Canceled', value: 'canceled' },
+							{ name: 'Delivered', value: 'delivered' },
+							{ name: 'Expired', value: 'expired' },
+							{ name: 'Failed', value: 'failed' },
+							{ name: 'Opened', value: 'opened' },
+							{ name: 'Rejected', value: 'rejected' },
+							{ name: 'Replied', value: 'replied' },
+							{ name: 'Scheduled', value: 'scheduled' },
+							{ name: 'Sent', value: 'sent' },
+						],
+					},
 				],
 			},
 		],
@@ -160,7 +169,8 @@ export class MensatekTrigger implements INodeType {
 
 		const body = this.getBodyData() as IDataObject;
 		if (this.getNodeParameter('event') === 'message.status') {
-			const statuses = this.getNodeParameter('statuses', []) as string[];
+			const options = this.getNodeParameter('options', {}) as IDataObject;
+			const statuses = (options.statuses as string[] | undefined) ?? [];
 			if (statuses.length > 0 && !statuses.includes(String(body.status))) return {};
 		}
 		return { workflowData: [this.helpers.returnJsonArray(body)] };
